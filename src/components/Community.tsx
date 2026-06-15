@@ -1,11 +1,12 @@
 import Image from 'next/image';
 import styles from '../css/Community.module.css';
+import Appear from './Appear';
 
 export default function Community() {
   return (
     <section className={styles.section} id="community">
       <div className="container">
-        <div className={styles.header}>
+        <Appear className={styles.header}>
           <div className={styles.headerLeft}>
             <div className={styles.label}>Testimonial</div>
           </div>
@@ -21,10 +22,10 @@ export default function Community() {
               Hear what our community members are saying about their journey toward better health, wellness, and balance with FlexiZen.
             </p>
           </div>
-        </div>
+        </Appear>
 
         <div className={styles.grid}>
-          <div className={styles.largeCard}>
+          <Appear className={styles.largeCard}>
             <div className={styles.imageContainerLarge}>
               <Image src="/class-2.jpg" alt="Sophie R. doing yoga" fill className={styles.image} sizes="(max-width: 768px) 100vw, 33vw" />
             </div>
@@ -35,13 +36,13 @@ export default function Community() {
                 &quot;FlexiZen has completely transformed my mornings. The guided programs are perfect for someone like me who needs structure to stay consistent.&quot;
               </p>
             </div>
-          </div>
-          <div className={styles.smallCard}>
+          </Appear>
+          <Appear className={styles.smallCard} delay={0.1}>
             <Image src="/pose-3.jpg" alt="Community member meditating" fill className={styles.image} sizes="(max-width: 768px) 100vw, 33vw" />
-          </div>
-          <div className={styles.smallCard}>
+          </Appear>
+          <Appear className={styles.smallCard} delay={0.2}>
             <Image src="/class-1.jpg" alt="Community member doing pilates" fill className={styles.image} sizes="(max-width: 768px) 100vw, 33vw" />
-          </div>
+          </Appear>
         </div>
       </div>
     </section>

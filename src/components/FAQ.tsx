@@ -1,4 +1,5 @@
 import styles from '../css/FAQ.module.css';
+import Appear from './Appear';
 
 const faqs = [
   // change this for a yoga website question answers
@@ -11,16 +12,18 @@ const faqs = [
 
 export default function FAQ() {
   return (
-    <section className={`${styles.faq} animate-fade-in-up`}>
+    <section className={styles.faq}>
       <div className="container">
-        <div className={styles.subtitle}>FAQ</div>
-        <h2 className={styles.title}>Frequently Asked Questions</h2>
+        <Appear>
+          <div className={styles.subtitle}>FAQ</div>
+          <h2 className={styles.title}>Frequently Asked Questions</h2>
+        </Appear>
         <div className={styles.list}>
           {faqs.map((faq, idx) => (
-            <div key={idx} className={styles.item}>
+            <Appear key={idx} className={styles.item} delay={idx * 0.08}>
               <h3 className={styles.question}>{faq.q}</h3>
               <p className={styles.answer}>{faq.a}</p>
-            </div>
+            </Appear>
           ))}
         </div>
       </div>

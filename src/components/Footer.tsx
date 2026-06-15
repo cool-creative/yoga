@@ -1,11 +1,12 @@
 import styles from '../css/Footer.module.css';
+import Appear from './Appear';
 
 export default function Footer() {
   return (
     <footer className={styles.footer}>
       <div className={`container ${styles.container}`}>
         <div className={styles.grid}>
-          <div className={styles.brandCol}>
+          <Appear className={styles.brandCol}>
             <div className={styles.logoArea}>
               <div className={styles.logoIcon}></div>
               <div className={styles.logoText}>FlexiZen</div>
@@ -16,33 +17,33 @@ export default function Footer() {
               <a href="#" className={styles.socialIcon}>F</a>
               <a href="#" className={styles.socialIcon}>Y</a>
             </div>
-          </div>
+          </Appear>
 
-          <div className={styles.contactCol}>
+          <Appear className={styles.contactCol} delay={0.1}>
             <div className={styles.contactLabel}>Have a question or feedback? Reach out to us.</div>
             <a href="mailto:support@flexizen.com" className={styles.email}>support@flexizen.com</a>
             <div className={styles.contactLabel}>Give us a call</div>
             <a href="tel:+1234567890" className={styles.phone}>+1 234 567 890</a>
-          </div>
+          </Appear>
 
-          <div className={styles.linksCol}>
+          <Appear className={styles.linksCol} delay={0.2}>
             <h4 className={styles.linksTitle}>Resources</h4>
             <a href="#">Wellness Tips</a>
             <a href="#">Yoga Dictionary</a>
             <a href="#">Guided Challenges</a>
             <a href="#">Meditation Technique</a>
-          </div>
+          </Appear>
 
-          <div className={styles.linksCol}>
+          <Appear className={styles.linksCol} delay={0.3}>
             <h4 className={styles.linksTitle}>Support</h4>
             <a href="#">FAQs</a>
             <a href="#">Contact Us</a>
             <a href="#">Help Center</a>
             <a href="#">Testimonials</a>
-          </div>
+          </Appear>
         </div>
 
-        <div className={styles.bottomBar}>
+        <Appear className={styles.bottomBar} delay={0.2}>
           <div className={styles.navLinks}>
             <a href="#home">Home</a>
             <a href="#about">About Us</a>
@@ -58,7 +59,7 @@ export default function Footer() {
             <a href="#">Terms & Conditions</a>
             <a href="https://instagram.com/shani.develops">Contact Developer</a>
           </div>
-        </div>
+        </Appear>
       </div>
     </footer>
   );

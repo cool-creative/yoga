@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import styles from '../css/Programs.module.css';
+import Appear from './Appear';
 
 const programs = [
   { title: "14-Day Beginner Yoga Journey", desc: "This program will introduce you to foundational yoga poses to build strength, flexibility and confidence.", img: "/pose-5.jpg" },
@@ -11,7 +12,7 @@ export default function Programs() {
   return (
     <section className={styles.section} id="programs">
       <div className="container">
-        <div className={styles.header}>
+        <Appear className={styles.header}>
           <div className={styles.titleArea}>
             <div className={styles.label}>Programs</div>
             <h2 className={styles.title}>Join Guided Programs<br/>and Challenges</h2>
@@ -25,11 +26,11 @@ export default function Programs() {
             <span className={styles.tag}>Meditation</span>
             <span className={styles.tag}>Pilates</span>
           </div>
-        </div>
+        </Appear>
 
         <div className={styles.grid}>
           {programs.map((item, idx) => (
-            <div key={idx} className={styles.card}>
+            <Appear key={idx} className={styles.card} delay={idx * 0.1}>
               <div className={styles.imageContainer}>
                 <Image src={item.img} alt={item.title} fill className={styles.image} sizes="(max-width: 768px) 100vw, 33vw" />
                 <div className={styles.overlay}></div>
@@ -38,7 +39,7 @@ export default function Programs() {
                 <h3 className={styles.cardTitle}>{item.title}</h3>
                 <p className={styles.cardDesc}>{item.desc}</p>
               </div>
-            </div>
+            </Appear>
           ))}
         </div>
       </div>

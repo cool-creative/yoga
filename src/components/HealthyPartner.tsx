@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import styles from '../css/HealthyPartner.module.css';
+import Appear from './Appear';
 
 const features = [
   { title: "Yoga", desc: "Experience mindful movement practices that integrate your body, mind and spirit.", img: "/class-1.jpg" },
@@ -12,7 +13,7 @@ export default function HealthyPartner() {
   return (
     <section className={styles.section}>
       <div className="container">
-        <div className={styles.header}>
+        <Appear className={styles.header}>
           <div className={styles.label}>What We Do</div>
           <h2 className={styles.title}>Your Healthy Partner</h2>
           <p className={styles.subtitle}>
@@ -20,17 +21,17 @@ export default function HealthyPartner() {
             designed to support you at every stage of your wellness journey.
           </p>
           <button className={styles.btn}>See All Classes</button>
-        </div>
+        </Appear>
 
         <div className={styles.grid}>
           {features.map((item, idx) => (
-            <div key={idx} className={styles.card}>
+            <Appear key={idx} className={styles.card} delay={idx * 0.1}>
               <div className={styles.imageContainer}>
                 <Image src={item.img} alt={item.title} fill className={styles.image} sizes="(max-width: 768px) 100vw, 25vw" />
               </div>
               <h3 className={styles.cardTitle}>{item.title}</h3>
               <p className={styles.cardDesc}>{item.desc}</p>
-            </div>
+            </Appear>
           ))}
         </div>
       </div>

@@ -2,13 +2,14 @@
 
 import { useState } from 'react';
 import styles from '../css/Header.module.css';
+import Appear from './Appear';
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (
-    <header className={`${styles.header} animate-fade-in-up`}>
-      <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>
+    <header className={styles.header}>
+      <Appear className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>
         <div className={styles.logoArea}>
           <div className={styles.logoIcon}></div>
           <div className={styles.logoText}>FlexiZen</div>
@@ -33,7 +34,7 @@ export default function Header() {
         >
           <span className={`${styles.hamburger} ${isMenuOpen ? styles.open : ''}`}></span>
         </button>
-      </div>
+      </Appear>
 
       {/* Mobile Dropdown */}
       <div className={`${styles.mobileMenu} ${isMenuOpen ? styles.open : ''}`}>

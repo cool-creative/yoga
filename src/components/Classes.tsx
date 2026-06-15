@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import styles from '../css/Classes.module.css';
+import Appear from './Appear';
 
 const classesFeatures = [
   { icon: '✨', title: 'Styles Tailored for You', desc: 'From energizing vinyasa to calming yin, we have a style for you.' },
@@ -17,7 +18,7 @@ export default function Classes() {
       </div>
       
       <div className={`container ${styles.content}`}>
-        <div className={styles.header}>
+        <Appear className={styles.header}>
           <div className={styles.label}>Classes</div>
           <h2 className={styles.title}>Classes for Every Level<br/>and Intention</h2>
           <div className={styles.headerRow}>
@@ -26,15 +27,15 @@ export default function Classes() {
             </p>
             <button className={styles.btn}>Browse Classes</button>
           </div>
-        </div>
+        </Appear>
 
         <div className={styles.grid}>
           {classesFeatures.map((item, idx) => (
-            <div key={idx} className={styles.card}>
+            <Appear key={idx} className={styles.card} delay={idx * 0.1}>
               <div className={styles.icon}>{item.icon}</div>
               <h3 className={styles.cardTitle}>{item.title}</h3>
               <p className={styles.cardDesc}>{item.desc}</p>
-            </div>
+            </Appear>
           ))}
         </div>
       </div>
